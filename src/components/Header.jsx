@@ -1,17 +1,19 @@
+import './Header.scss';
+
 function Header() {
   return (
-    <header className="bg-slate-800 text-white px-4 py-3">
-      <div className="max-w-6xl mx-auto flex items-center justify-between">
-        <h1 className="text-xl font-bold">MyBoards</h1>
+    <header className="header">
+      <div className="header__container">
+        <h1 className="header__logo">MyBoards</h1>
 
-        <nav className="flex gap-4">
-          <button className="text-gray-300 hover:text-white transition">
+        <nav className="header__nav">
+          <button className="header__nav-btn">
             Доски
           </button>
-          <button className="text-gray-300 hover:text-white transition">
+          <button className="header__nav-btn">
             Профиль
           </button>
-          <button className="text-gray-300 hover:text-white transition">
+          <button className="header__nav-btn">
             Выход
           </button>
         </nav>
