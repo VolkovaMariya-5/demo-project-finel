@@ -1,0 +1,121 @@
+$overlay-bg: rgba(0, 0, 0, 0.6);
+$form-bg: #1e293b;
+$form-border: #334155;
+$input-bg: #0f172a;
+$input-border: #475569;
+$input-focus: #3b82f6;
+$text-white: #ffffff;
+$text-gray: #9ca3af;
+$btn-cancel: #475569;
+$btn-submit: #3b82f6;
+$btn-submit-hover: #2563eb;
+$transition-speed: 0.2s;
+
+.add-board-form-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: $overlay-bg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 1rem;
+}
+
+.add-board-form {
+  background-color: $form-bg;
+  border: 1px solid $form-border;
+  border-radius: 0.75rem;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 400px;
+
+  &__title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: $text-white;
+    margin: 0 0 1.25rem 0;
+  }
+
+  &__field {
+    margin-bottom: 1rem;
+
+    label {
+      display: block;
+      font-size: 0.875rem;
+      color: $text-gray;
+      margin-bottom: 0.5rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      background-color: $input-bg;
+      border: 1px solid $input-border;
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      color: $text-white;
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color $transition-speed ease;
+      box-sizing: border-box;
+
+      &::placeholder {
+        color: $text-gray;
+      }
+
+      &:focus {
+        outline: none;
+        border-color: $input-focus;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  &__btn {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color $transition-speed ease, opacity $transition-speed ease;
+
+    &--cancel {
+      background-color: $btn-cancel;
+      color: $text-white;
+
+      &:hover {
+        background-color: #5a6b7d;
+      }
+    }
+
+    &--submit {
+      background-color: $btn-submit;
+      color: $text-white;
+
+      &:hover:not(:disabled) {
+        background-color: $btn-submit-hover;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+    }
+  }
+}

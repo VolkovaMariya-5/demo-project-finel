@@ -1,6 +1,8 @@
-$header-bg: #1e293b; // slate-800
+$header-bg: #1e293b;
 $text-white: #ffffff;
-$text-gray: #d1d5db; // gray-300
+$text-gray: #d1d5db;
+$btn-add-bg: #3b82f6;
+$btn-add-hover: #2563eb;
 $transition-speed: 0.2s;
 
 
@@ -43,5 +45,19 @@ $transition-speed: 0.2s;
     font-size: 1rem;
 
     @include hover-effect;
+
+    &--add {
+      background-color: $btn-add-bg;
+      color: $text-white;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      transition: background-color $transition-speed ease;
+
+      &:hover {
+        background-color: $btn-add-hover;
+        color: $text-white;
+      }
+    }
   }
 }

@@ -1,16 +1,89 @@
-# React + Vite
+# MyBoards - Демо-проект управления досками
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Учебный демо-проект, демонстрирующий работу с массивом объектов и динамическое отображение данных в React-приложении.
 
-Currently, two official plugins are available:
+## Описание
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Проект представляет собой интерфейс для управления списком досок (boards). Каждая доска содержит:
+- Уникальный идентификатор
+- Название
+- Краткое описание
+- Статус (активная / архивная)
+- Дата создания
 
-## React Compiler
+Данные хранятся в виде массива объектов и динамически отображаются в виде карточек с использованием компонентного подхода.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Функциональность
 
-## Expanding the ESLint configuration
+### Отображение досок
+- Динамический рендеринг списка досок на основе массива данных
+- Отображение статуса доски (активная/архивная) с цветовой индикацией
+- Форматирование даты создания в читаемый формат
+- Адаптивная сетка карточек (1/2/3 колонки в зависимости от ширины экрана)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Добавление доски
+- Реализована возможность добавления новой доски через модальную форму
+- Добавление происходит через обновление состояния (`setBoards`)
+- Новая доска добавляется в массив без прямой мутации (`[...prevBoards, newBoard]`)
+- Автоматическая генерация уникального ID и даты создания
+
+### Удаление доски
+- Реализована возможность удаления доски по клику на кнопку
+- Удаление выполняется по `id` с использованием метода `filter()`
+- Состояние обновляется без прямой мутации массива
+
+## Стек технологий
+
+- **React 19** - библиотека для создания пользовательских интерфейсов
+- **Vite** - сборщик проекта
+- **SCSS** - препроцессор CSS для стилизации
+- **ESLint** - линтер для проверки качества кода
+
+## Структура проекта
+
+```
+src/
+├── components/
+│   ├── AddBoardForm/
+│   │   ├── AddBoardForm.jsx   # Компонент формы добавления
+│   │   ├── AddBoardForm.scss  # Стили формы
+│   │   └── index.js           # Экспорт компонента
+│   ├── BoardCard/
+│   │   ├── BoardCard.jsx      # Компонент карточки доски
+│   │   ├── BoardCard.scss     # Стили карточки
+│   │   └── index.js           # Экспорт компонента
+│   ├── Header.jsx             # Компонент шапки
+│   ├── Header.scss            # Стили шапки
+│   ├── MainDashboard.jsx      # Главный компонент дашборда
+│   └── MainDashboard.scss     # Стили дашборда
+├── App.jsx                    # Корневой компонент (хранение данных)
+├── App.css                    # Глобальные стили приложения
+├── main.jsx                   # Точка входа
+└── index.css                  # Базовые стили
+```
+
+## Установка и запуск
+
+1. Клонируйте репозиторий:
+```bash
+git clone <ссылка-на-репозиторий>
+cd day_15
+```
+
+2. Установите зависимости:
+```bash
+npm install
+```
+
+3. Запустите проект в режиме разработки:
+```bash
+npm run dev
+```
+
+4. Откройте в браузере: [http://localhost:5173](http://localhost:5173)
+
+
+
+## Ссылки
+
+- **Репозиторий GitHub:** Https://github.com/VolkovaMariya-5/Demo-project

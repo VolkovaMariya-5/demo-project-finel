@@ -1,29 +1,4 @@
-
-$card-bg: #1e293b; // slate-800
-$card-border: #334155; // slate-700
-$card-border-hover: #3b82f6; // blue-500
 $text-white: #ffffff;
-$text-gray: #9ca3af; // gray-400
-$transition-speed: 0.2s;
-
-
-@mixin card-base {
-  background-color: $card-bg;
-  border: 1px solid $card-border;
-  border-radius: 0.75rem;
-  padding: 1rem;
-  transition: border-color $transition-speed ease,
-              box-shadow $transition-speed ease;
-}
-
-
-@mixin card-hover {
-  &:hover {
-    border-color: $card-border-hover;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3),
-                0 4px 6px -2px rgba(0, 0, 0, 0.2);
-  }
-}
 
 .dashboard {
   max-width: 72rem;
@@ -41,7 +16,6 @@ $transition-speed: 0.2s;
     display: grid;
     gap: 1rem;
 
-    // Адаптивная сетка с SCSS
     @media (min-width: 640px) {
       grid-template-columns: repeat(2, 1fr);
     }
@@ -49,24 +23,5 @@ $transition-speed: 0.2s;
     @media (min-width: 1024px) {
       grid-template-columns: repeat(3, 1fr);
     }
-  }
-}
-
-.board-card {
-  @include card-base;
-  @include card-hover;
-
-  display: flex;
-  flex-direction: column;
-
-  &__title {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: $text-white;
-  }
-
-  &__description {
-    color: $text-gray;
-    margin-top: 0.5rem;
   }
 }
